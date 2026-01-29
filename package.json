@@ -57,6 +57,18 @@
     "./dist/cjs/index.js": "./dist/cjs/index.browser.js",
     "./dist/esm/index.js": "./dist/esm/index.browser.js"
   },
+  "exports": {
+    ".": {
+      "module-sync": "./dist/esm/index.js",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    },
+    "./linkify": {
+      "module-sync": "./dist/esm/linkify.js",
+      "import": "./dist/esm/linkify.js",
+      "require": "./dist/cjs/linkify.js"
+    }
+  },
   "engines": {
     "node": ">= 6.0.0"
   },
