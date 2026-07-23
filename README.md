@@ -146,7 +146,7 @@ var md = new Remarkable('commonmark');
 
 #### full
 
-Enable all available rules (but still with default options, if not set):
+Enable all available rules, including abbreviations, `<sup>`/`<sub>`, `<ins>`, and `<mark>` (options still use their defaults unless you override them):
 
 ```js
 import { Remarkable } from 'remarkable';
@@ -196,7 +196,7 @@ Enabled by default:
 - [\<del>](https://help.github.com/articles/github-flavored-markdown/#strikethrough)
   (GFM strikethrough) - `~~deleted text~~`
 
-Disabled by default:
+Disabled in the `default` preset (enabled with the `full` preset):
 
 - [\<sup>](http://johnmacfarlane.net/pandoc/README.html#superscripts-and-subscripts) - `19^th^`
 - [\<sub>](http://johnmacfarlane.net/pandoc/README.html#superscripts-and-subscripts) - `H~2~O`
