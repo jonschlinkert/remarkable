@@ -128,6 +128,28 @@ describe('API', function () {
 });
 
 
+describe('HTML', function () {
+
+  it('should render a single-line raw HTML tag when html is enabled', function () {
+    var md = new Remarkable({ html: true });
+
+    assert.strictEqual(
+      md.render('<div class="hi">hello</div>\n'),
+      '<div class="hi">hello</div>\n'
+    );
+  });
+
+  it('should render a multiline raw HTML open tag when html is enabled', function () {
+    var md = new Remarkable({ html: true });
+
+    // Issue #381 — prettier-style linebreak immediately after the tag name
+    var src = '<div\n  class="hi"\n>hello</div>\n';
+    assert.strictEqual(md.render(src), src);
+  });
+
+});
+
+
 describe('Misc', function () {
 
   it('Should correctly parse strings without tailing \\n', function () {

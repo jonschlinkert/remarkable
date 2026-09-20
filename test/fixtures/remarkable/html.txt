@@ -1,0 +1,20 @@
+Single-line raw HTML (control for #381):
+
+.
+<div class="hi">hello</div>
+.
+<div class="hi">hello</div>
+.
+
+
+Multiline HTML open tag (prettier-style linebreak after the tag name):
+
+.
+<div
+  class="hi"
+>hello</div>
+.
+<div
+  class="hi"
+>hello</div>
+.
