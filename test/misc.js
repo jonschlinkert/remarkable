@@ -59,6 +59,13 @@ describe('API', function () {
     });
   });
 
+  it('should work when called without new', function () {
+    var md = Remarkable();
+
+    assert.ok(md instanceof Remarkable);
+    assert.strictEqual(md.render('hi'), '<p>hi</p>\n');
+  });
+
   it('configure coverage', function () {
     var md = new Remarkable('full');
 
