@@ -84,3 +84,64 @@ javascript:alert(1)
 .
 <p>[ASCII control characters XSS](javascript:alert(1))</p>
 .
+
+
+Should strip event-handler attributes from raw HTML tags (`html: true`)
+
+.
+<img src="x" onerror="alert(1)">
+.
+<p><img src="x"></p>
+.
+
+.
+<img src="invalid.jpg" onerror="alert('Injected!')" />
+.
+<p><img src="invalid.jpg" /></p>
+.
+
+.
+<a href="https://example.com" onclick="alert(1)">click</a>
+.
+<p><a href="https://example.com">click</a></p>
+.
+
+.
+<img SRC="x" ONERROR="alert(1)" OnClick="alert(1)">
+.
+<p><img SRC="x"></p>
+.
+
+.
+<img src=x onerror=alert(1)>
+.
+<p><img src=x></p>
+.
+
+.
+<img onerror="alert(1)" src="x" alt="ok">
+.
+<p><img src="x" alt="ok"></p>
+.
+
+
+Keep non-event attributes intact
+
+.
+<img src="x" alt="ok" class="pic" id="i" data-foo="bar">
+.
+<p><img src="x" alt="ok" class="pic" id="i" data-foo="bar"></p>
+.
+
+
+Also strip event handlers on HTML blocks
+
+.
+<div onclick="alert(1)">
+hello
+</div>
+.
+<div>
+hello
+</div>
+.

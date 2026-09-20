@@ -211,6 +211,39 @@ describe('Link target', function () {
 });
 
 
+describe('HTML event-handler sanitization', function () {
+  var md = new Remarkable({ html: true });
+
+  it('strips onerror from raw img tags', function () {
+    assert.strictEqual(
+      md.render('<img src="x" onerror="alert(1)">'),
+      '<p><img src="x"></p>\n'
+    );
+  });
+
+  it('strips onclick from raw anchor tags', function () {
+    assert.strictEqual(
+      md.render('<a href="https://example.com" onclick="alert(1)">click</a>'),
+      '<p><a href="https://example.com">click</a></p>\n'
+    );
+  });
+
+  it('strips event handlers case-insensitively and keeps other attrs', function () {
+    assert.strictEqual(
+      md.render('<img SRC="x" ONERROR="alert(1)" alt="ok">'),
+      '<p><img SRC="x" alt="ok"></p>\n'
+    );
+  });
+
+  it('strips event handlers on HTML blocks', function () {
+    assert.strictEqual(
+      md.render('<div onclick="alert(1)">\nhello\n</div>\n'),
+      '<div>\nhello\n</div>\n'
+    );
+  });
+});
+
+
 describe('Custom fences', function () {
 
   it('should render differently overriden rule', function () {
