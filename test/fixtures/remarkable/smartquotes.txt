@@ -6,6 +6,39 @@ Should parse nested quotes:
 <p>“foo ‘bar’ baz”</p>
 .
 
+
+Should pair nested singles when the closer is immediately followed by a double quote (#151):
+
+.
+"foo 'bar'"
+.
+<p>“foo ‘bar’”</p>
+.
+
+
+Should pair nested singles when the closer is immediately followed by punctuation (#151):
+
+.
+"foo 'bar'."
+
+"foo 'bar'!"
+
+"title of 'A Study in Scarlet.'"
+.
+<p>“foo ‘bar’.”</p>
+<p>“foo ‘bar’!”</p>
+<p>“title of ‘A Study in Scarlet.’”</p>
+.
+
+
+Should still treat contractions as apostrophes inside double quotes:
+
+.
+"I don't know"
+.
+<p>“I don’t know”</p>
+.
+
 .
 'foo 'bar' baz'
 .
