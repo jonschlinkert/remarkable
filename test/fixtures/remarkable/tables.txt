@@ -68,6 +68,29 @@ Cell 1  |Cell 2  |Cell 3  |Cell 4
 </table>
 .
 
+Rows with missing trailing cells:
+
+.
+H1 | H2 | H3
+-- | -- | :-:
+s1 | s2 ||
+s1 | s2 | |
+s1 | s2 |
+s1 |
+.
+<table>
+<thead>
+<tr><th>H1</th><th>H2</th><th style="text-align:center">H3</th></tr>
+</thead>
+<tbody>
+<tr><td>s1</td><td>s2</td><td style="text-align:center"></td></tr>
+<tr><td>s1</td><td>s2</td><td style="text-align:center"></td></tr>
+<tr><td>s1</td><td>s2</td><td style="text-align:center"></td></tr>
+<tr><td>s1</td><td></td><td style="text-align:center"></td></tr>
+</tbody>
+</table>
+.
+
 Nested tables inside blockquotes:
 
 .
