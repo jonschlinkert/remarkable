@@ -13,6 +13,14 @@ copyright
 .
 
 
+escaped parentheses prevent scoped abbreviations
+.
+\(c\) \(R) (tm\) \(p\) (c)
+.
+<p>(c) (R) (tm) (p) ©</p>
+.
+
+
 reserved
 .
 (r) (R)
